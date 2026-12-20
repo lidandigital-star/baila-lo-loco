@@ -10,9 +10,9 @@
 <meta name="description" content="סטודיו לריקוד: סלסה, היפהופ, בלט ואקרו לכל הגילאים. אתר קונספט של LiDan Digital.">
 <meta name="theme-color" content="#FF2E88">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FF2E88'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Black' font-size='34' fill='%230B0A0F'%3EB%3C/text%3E%3C/svg%3E">
-<link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/rubik-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="rubik-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
 <body class="p-index" id="top">
 <a class="sr" href="#main">דילוג לתוכן</a>
@@ -28,7 +28,7 @@
 <section class="stage" id="stage" aria-label="פתיחה">
 	<div class="stage-pin">
 		<canvas class="dance" id="dance" aria-hidden="true"></canvas>
-		<div class="vst" id="vst" aria-hidden="true"><video class="dv" data-style="ballet" data-src="video/ballet.mp4" poster="video/ballet.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="hiphop" data-src="video/hiphop.mp4" poster="video/hiphop.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="acro" data-src="video/acro.mp4" poster="video/acro.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="salsa" data-src="video/salsa.mp4" poster="video/salsa.jpg" muted playsinline loop preload="none" disablepictureinpicture></video></div>
+		<div class="vst" id="vst" aria-hidden="true"><video class="dv" data-style="ballet" data-src="ballet.mp4" poster="ballet.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="hiphop" data-src="hiphop.mp4" poster="hiphop.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="acro" data-src="acro.mp4" poster="acro.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="salsa" data-src="salsa.mp4" poster="salsa.jpg" muted playsinline loop preload="none" disablepictureinpicture></video></div>
 		<div class="cover" id="cover">
 			<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
 			<div class="rows" aria-hidden="true">
@@ -58,13 +58,13 @@
 	<div class="wrap">
 		<div class="sec-head"><div><span class="kick">FOUR STYLES</span><h2 class="h2">ארבעה סגנונות.<br><em>אפס</em> שעמום.</h2></div><p class="lead">לכל סגנון יש קצב, אופי ואנרגיה משלו. בין אם זו הפעם הראשונה שלכם על הרחבה ובין אם אתם כבר רוקדים, בואו לגלות את הסגנון שגורם לכם לזוז. שיעור ניסיון עלינו.</p></div>
 		<div class="styles"><a class="st-card" href="#join" data-pick-style="salsa" style="--c:#FF2E4D;--c2:#FF2E88">
-	<video class="cv" data-src="video/c-salsa.mp4" poster="video/c-salsa.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">SALSA</span>
+	<video class="cv" data-src="c-salsa.mp4" poster="c-salsa.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">SALSA</span>
 	<h3>סלסה</h3><p>צעד הבסיס, תנועת אגן קובנית, סיבובים ועבודת ידיים. רוקדים לבד ובזוגות, ומגיעים לרחבה של מסיבה כבר אחרי כמה שבועות.</p><div class="meta">מתחילים · ממשיכים · נוער ומבוגרים</div><span class="go" aria-hidden="true">←</span></a><a class="st-card" href="#join" data-pick-style="hiphop" style="--c:#E8FF2E;--c2:#2B3BFF">
-	<video class="cv" data-src="video/c-hiphop.mp4" poster="video/c-hiphop.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">HIP HOP</span>
+	<video class="cv" data-src="c-hiphop.mp4" poster="c-hiphop.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">HIP HOP</span>
 	<h3>היפהופ</h3><p>באונס, גרוב, בודי־רול ופריסטייל. כל שיעור נגמר בכוריאוגרפיה קצרה על שיר חדש, ופעם בחודש יש סייפר פתוח.</p><div class="meta">מתחילים · ממשיכים · מתקדמים · ילדים, נוער ומבוגרים</div><span class="go" aria-hidden="true">←</span></a><a class="st-card" href="#join" data-pick-style="ballet" style="--c:#FF8FC8;--c2:#FFE600">
-	<video class="cv" data-src="video/c-ballet.mp4" poster="video/c-ballet.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">BALLET</span>
+	<video class="cv" data-src="c-ballet.mp4" poster="c-ballet.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">BALLET</span>
 	<h3>בלט</h3><p>עבודה במוט ובמרכז: פליה, רלווה, דוולופה ופירואט. בונים יציבה, גמישות וכוח, בקצב שמתאים לכל גיל.</p><div class="meta">מתחילים · ממשיכים · ילדים ומבוגרים</div><span class="go" aria-hidden="true">←</span></a><a class="st-card" href="#join" data-pick-style="acro" style="--c:#00E0B8;--c2:#FF6A13">
-	<video class="cv" data-src="video/c-acro.mp4" poster="video/c-acro.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">ACRO</span>
+	<video class="cv" data-src="c-acro.mp4" poster="c-acro.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">ACRO</span>
 	<h3>אקרו</h3><p>שילוב של ריקוד ואקרובטיקה: גמישות, כוח, גלגלונים, גשרים ועמידות ידיים, בהדרכה מקצועית ובהתאמה לרמת המתאמנים.</p><div class="meta">מתחילים · ממשיכים · ילדים ונוער</div><span class="go" aria-hidden="true">←</span></a></div>
 	</div>
 </section>
@@ -171,12 +171,12 @@
 		<div class="legal"><span>© <span id="yr">2026</span> Baila Lo Loco · מותג בדוי לצורכי הדגמה. המחירים והשעות לדוגמה.</span><span>עיצוב ובנייה: <a href="https://lidandigital.com/" target="_blank" rel="noopener">LiDan Digital</a></span></div>
 	</div>
 </footer>
-<script src="js/data.js" defer></script>
-<script src="js/dancer.js" defer></script>
-<script src="js/common.js" defer></script>
-<script src="js/home.js" defer></script>
-<script src="js/classes.js" defer></script>
-<script src="js/register.js" defer></script>
-<script src="js/fx.js" defer></script>
+<script src="data.js" defer></script>
+<script src="dancer.js" defer></script>
+<script src="common.js" defer></script>
+<script src="home.js" defer></script>
+<script src="classes.js" defer></script>
+<script src="register.js" defer></script>
+<script src="fx.js" defer></script>
 </body>
 </html>

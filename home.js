@@ -77,7 +77,7 @@
 	/* עיגולים: הבלט במרכז, ושלושה עיגולים קטנים לשאר הסגנונות. רקדנית עם מסכה "פורצת" מהעיגול */
 	var pop = document.getElementById('pop'), pc = pop && pop.getContext('2d');
 	/* fy = איפה מרכז הגוף בפריים, k = גובה הפריים ביחס לרדיוס */
-	var POP = { ballet: { src: 'video/ballet-pop.mp4', fy: 0.56, k: 2.75 }, acro: { src: 'video/acro-pop.mp4', fy: 0.66, k: 2.6 }, hiphop: { src: 'video/hiphop-pop.mp4', fy: 0.52, k: 2.45 }, salsa: { src: 'video/salsa-pop.mp4', fy: 0.53, k: 3.1, km: 2.45, fym: 0.54 } };
+	var POP = { ballet: { src: 'ballet-pop.mp4', fy: 0.56, k: 2.75 }, acro: { src: 'acro-pop.mp4', fy: 0.66, k: 2.6 }, hiphop: { src: 'hiphop-pop.mp4', fy: 0.52, k: 2.45 }, salsa: { src: 'salsa-pop.mp4', fy: 0.53, k: 3.1, km: 2.45, fym: 0.54 } };
 	var PLAIN = { salsa: { fy: 0.55, k: 2.3 } };
 	/* סידור סימטרי סביב הבלט: היפהופ ואקרו מעליו בצדדים, סלסה מתחתיו */
 	var SAT = [ { k: 'hiphop', o: [-0.86, -0.52] }, { k: 'acro', o: [0.86, -0.52] }, { k: 'salsa', o: [0, 1] } ];
