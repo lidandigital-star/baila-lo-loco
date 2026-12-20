@@ -193,8 +193,11 @@
 		hx += (tx - hx) * 0.16; hy += (ty - hy) * 0.16;
 		var pulse = (touch && !reduce) ? Math.sin(t * 2.4) * 5 : 0;
 		var r = r0 + pulse + (Rmax - r0) * g;
-		cover.style.setProperty('--hx', hx + 'px'); cover.style.setProperty('--hy', hy + 'px'); cover.style.setProperty('--hr', r + 'px');
-		cover.style.visibility = g >= 0.999 ? 'hidden' : 'visible';
+		/* החור במסכה נפתח רק כשמתחילים לגלול. במנוחה העיגול מצויר על הקנבס, וכך אין שינויי מסכה בכל פריים (CLS) */
+		var holeOn = g > 0.002;
+		if (holeOn !== cover.classList.contains('hole')) cover.classList.toggle('hole', holeOn);
+		if (holeOn) { cover.style.setProperty('--hx', hx + 'px'); cover.style.setProperty('--hy', hy + 'px'); cover.style.setProperty('--hr', r + 'px'); }
+		var cv = g >= 0.999 ? 'hidden' : 'visible'; if (cover.style.visibility !== cv) cover.style.visibility = cv;
 		ringAt(hx, hy, r, Math.max(0, 1 - g * 3.2));
 		if (popOn) {
 			/* בפתיחה כל הסרטונים של העיגולים מתנגנים. אחרי הפתיחה רק הסגנון הפעיל */

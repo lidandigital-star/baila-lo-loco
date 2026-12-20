@@ -72,8 +72,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stage-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .stage canvas.dance { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cover { position: absolute; inset: 0; --hx: 50%; --hy: 50%; --hr: 70px;
-	-webkit-mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 98%, #000 100%);
-	mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 98%, #000 100%);
 	background: #FF2E88; overflow: hidden; }
 .cover .blobs { position: absolute; inset: -20%; filter: saturate(1.15); }
 .cover .blob { position: absolute; width: 62vmax; height: 62vmax; margin: -8vmax; border-radius: 50%; will-change: transform; }
@@ -433,4 +431,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 html:not(.fonts-ok) .cover-copy { visibility: hidden; }
 .cls small { opacity: 1 !important; }
 /* שכבות הרקע בפתיחה מוצגות רק כשהגופנים מוכנים, כדי שלא ייספרו כתזוזת פריסה */
-html:not(.fonts-ok) .cover .blobs, html:not(.fonts-ok) .cover .rows { visibility: hidden; }
+html:not(.fonts-ok) .stage-pin > * { visibility: hidden; }
+.stage-pin { background: #FF2E88; }
+/* overflow: clip ולא hidden: כך הפתיחה לא הופכת למכל גלילה, והדפדפן לא מזיז את התוכן (CLS) */
+.stage-pin, .cover { overflow: clip; }
+.cover.hole { -webkit-mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 98%, #000 100%); mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 98%, #000 100%); }
