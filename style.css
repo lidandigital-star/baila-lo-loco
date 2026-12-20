@@ -436,3 +436,4 @@ html:not(.fonts-ok) .stage-pin > * { visibility: hidden; }
 /* overflow: clip ולא hidden: כך הפתיחה לא הופכת למכל גלילה, והדפדפן לא מזיז את התוכן (CLS) */
 .stage-pin, .cover { overflow: clip; }
 .cover.hole { -webkit-mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 98%, #000 100%); mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 98%, #000 100%); }
+p, li, summary, .lead, h2, h3 { text-wrap: pretty; }

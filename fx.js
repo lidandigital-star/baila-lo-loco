@@ -12,10 +12,10 @@
 		var n = 0, walk = function (el) {
 			Array.prototype.slice.call(el.childNodes).forEach(function (c) {
 				if (c.nodeType === 3) {
-					var parts = c.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+					var parts = c.textContent.split(/([ \t\n\r]+)/), frag = document.createDocumentFragment();
 					parts.forEach(function (t) {
 						if (!t) return;
-						if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+						if (/^[ \t\n\r]+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
 						var w = document.createElement('span'), i = document.createElement('span');
 						w.className = 'rw'; i.className = 'ri'; i.style.setProperty('--i', n++); i.textContent = t;
 						w.appendChild(i); frag.appendChild(w);
@@ -24,6 +24,7 @@
 				} else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
 			});
 		};
+		if (window.noWidow) window.noWidow(h);
 		walk(h); h.classList.add('rv');
 	});
 	if (reduce || !('IntersectionObserver' in window)) heads.forEach(function (h) { h.classList.add('in'); });

@@ -50,3 +50,22 @@
 	var de = document.documentElement, ok = function () { de.classList.add('fonts-ok'); };
 	if (document.fonts && document.fonts.load) { Promise.all([document.fonts.load('700 40px Karantina', 'אב'), document.fonts.load('400 16px Rubik', 'אב')]).then(ok, ok); setTimeout(ok, 1200); } else ok();
 })();
+
+/* בלי מילה בודדת בשורה האחרונה: מחברים את שתי המילים האחרונות ברווח שלא נשבר */
+(function () {
+	function noWidow(el) {
+		var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, last = null;
+		while ((n = w.nextNode())) if (/\S/.test(n.nodeValue)) last = n;
+		if (!last) return;
+		var t = last.nodeValue.replace(/\s+$/, ''), i = t.lastIndexOf(' ');
+		if (i > 0 && t.length - i < 18) last.nodeValue = t.slice(0, i) + '\u00A0' + t.slice(i + 1) + last.nodeValue.slice(t.length);
+		else if (i < 0 && last.previousSibling == null) { /* מילה אחת בצומת: מחברים לרווח שלפניה */
+			var p = last.parentNode, prev = p && p.previousSibling;
+			if (prev && prev.nodeType === 3 && /\s$/.test(prev.nodeValue) && el.contains(prev)) prev.nodeValue = prev.nodeValue.replace(/\s+$/, '\u00A0');
+		}
+	}
+	window.noWidow = noWidow;
+	var SEL = 'main p, main li, main h3, .lead, .fqq, .fa p, .ftr p, .note, .cover-copy p, .tm p, .plan p, .st-card p, .how p';
+	function run() { document.querySelectorAll(SEL).forEach(noWidow); }
+	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

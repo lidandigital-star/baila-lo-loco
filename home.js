@@ -93,11 +93,28 @@
 	if (popOn) popFor('ballet');
 	function sizePop() { if (!pop) return; var d = Math.min(2, devicePixelRatio || 1); pop.width = innerWidth * d; pop.height = innerHeight * d; pc.setTransform(d, 0, 0, d, 0, 0); }
 	sizePop(); addEventListener('resize', sizePop);
-	function srcFor(k) { var pv = popFor(k); if (pv) return { v: pv, pack: true, cfg: POP[k] }; var v = vidFor(k); return v ? { v: v, pack: false, cfg: PLAIN[k] || { fy: 0.55, k: 2.6 } } : null; }
+	/* מקור לכל סגנון, נשמר פעם אחת (כולל קנבס הגזירה ותמונת גיבוי) */
+	var srcCache = {};
+	function srcFor(k) {
+		if (srcCache[k]) return srcCache[k];
+		var pv = popFor(k), S = null;
+		if (pv) S = { v: pv, pack: true, cfg: POP[k] }; else { var v = vidFor(k); if (v) S = { v: v, pack: false, cfg: PLAIN[k] || { fy: 0.55, k: 2.6 } }; }
+		if (S) { S.img = new Image(); S.img.decoding = 'async'; S.img.src = '' + k + '.jpg'; srcCache[k] = S; }
+		return S;
+	}
 	function fade(x1, y1, x2, y2, rx, ry, rw, rh) { var gr = pc.createLinearGradient(x1, y1, x2, y2); gr.addColorStop(0, 'rgba(5,4,8,1)'); gr.addColorStop(1, 'rgba(5,4,8,0)'); pc.fillStyle = gr; pc.fillRect(rx, ry, rw, rh); }
 	/* מצייר עיגול אחד: הפריים בתוכו, ואם יש מסכה גם את הרקדנית מחוצה לו */
 	function circle(S, cx, cy, r, rect, alpha, shadow, edge) {
-		var v = S.v; if (v.readyState < 2 || r < 2) return;
+		var v = S.v; if (r < 2) return;
+		if (v.readyState < 2) {
+			/* הסרטון עוד לא מוכן (למשל אחרי חזרה למעלה): מציגים תמונה קבועה במקום עיגול ריק */
+			var im = S.img; if (!im || !im.complete || !im.naturalWidth) return;
+			pc.save(); pc.globalAlpha = alpha; pc.beginPath(); pc.arc(cx, cy, r, 0, Math.PI * 2); pc.clip();
+			pc.fillStyle = '#050408'; pc.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+			pc.drawImage(im, rect[0], rect[1], rect[2], rect[2] * im.naturalHeight / im.naturalWidth); pc.restore();
+			if (edge) { pc.save(); pc.globalAlpha = alpha; pc.beginPath(); pc.arc(cx, cy, r, 0, Math.PI * 2); pc.lineWidth = 3; pc.strokeStyle = '#0B0A0F'; pc.stroke(); pc.restore(); }
+			return;
+		}
 		var vw = v.videoWidth, vh = S.pack ? v.videoHeight / 2 : v.videoHeight, x = rect[0], y = rect[1], Dw = rect[2], Dh = rect[3];
 		pc.save(); pc.globalAlpha = alpha;
 		pc.beginPath(); pc.arc(cx, cy, r, 0, Math.PI * 2); pc.save(); pc.clip();
@@ -144,15 +161,16 @@
 		if (sa > 0) {
 			var rs = r0 * (touch ? 0.45 : 0.56) * (0.6 + 0.4 * sa);
 			SAT.forEach(function (o, i) {
-				var S = srcFor(o.k); if (!S) return;
+				var kk = o.k === cur ? 'ballet' : o.k; /* בלי כפילות: אם הסגנון הזה בעיגול הראשי, הבלט תופס את מקומו */
+				var S = srcFor(kk); if (!S) return;
 				var D = r0 + rs + (touch ? 14 : 34) + (o.o[1] > 0 ? (touch ? 4 : 6) : 0), bx = hx + o.o[0] * D * (touch ? 1 : 1.12), by = hy + o.o[1] * D;
 				var cx = bx + (touch ? 0 : (mx - W / 2) * -0.03) + Math.sin(t * 0.9 + i * 2) * 5;
 				var cy = by + (touch ? 0 : (my - H / 2) * -0.03) + Math.cos(t * 1.1 + i) * 7 - (1 - sa) * 40;
 				var vw = S.v.videoWidth || 9, vh = (S.pack ? S.v.videoHeight / 2 : S.v.videoHeight) || 16;
 				var Dh = rs * S.cfg.k, Dw = Dh * vw / vh;
 				circle(S, cx, cy, rs, [cx - Dw / 2, cy - Dh * S.cfg.fy, Dw, Dh], sa, 0.35 * sa, true);
-				label(ST[o.k].en, cx, cy + rs + 8, sa);
-				satHit.push({ k: o.k, x: cx, y: cy, r: rs + 10 });
+				label(ST[kk].en, cx, cy + rs + 8, sa);
+				satHit.push({ k: kk, x: cx, y: cy, r: rs + 10 });
 			});
 		}
 		/* העיגול הראשי */
@@ -201,7 +219,7 @@
 		ringAt(hx, hy, r, Math.max(0, 1 - g * 3.2));
 		if (popOn) {
 			/* בפתיחה כל הסרטונים של העיגולים מתנגנים. אחרי הפתיחה רק הסגנון הפעיל */
-			var need = {}; need[cur] = true; if (g < 0.35) SAT.forEach(function (o) { need[o.k] = true; });
+			var need = {}; need[cur] = true; if (g < 0.6) { SAT.forEach(function (o) { need[o.k] = true; }); need.ballet = true; }
 			['ballet', 'hiphop', 'acro', 'salsa'].forEach(function (k) {
 				var pv = popFor(k), sv = vidFor(k), on = need[k] && g < 0.995;
 				if (pv) { if (on && pv.paused) { var pp = pv.play(); if (pp && pp.catch) pp.catch(function () {}); } else if (!on && !pv.paused) pv.pause(); }
@@ -209,6 +227,8 @@
 				else if (sv && !POP[k] && k !== cur && g >= 0.35 && !sv.paused) sv.pause();
 			});
 			var cpv = popFor(cur), csv = vidFor(cur);
+			/* במנוחה הבמה מוסתרת, אז הסרטון הגדול לא צריך לרוץ */
+			if (csv) { if (g < 0.01) { if (!csv.paused) csv.pause(); } else if (csv.paused && visible && csv.src) { var cp = csv.play(); if (cp && cp.catch) cp.catch(function () {}); } }
 			if (cpv && csv && g > 0.02 && g < 0.995 && cpv.readyState > 1 && !csv.seeking && !cpv.paused && Math.abs(csv.currentTime - cpv.currentTime) > 0.15) { try { csv.currentTime = cpv.currentTime + 0.06; } catch (er) {} }
 			drawAll(hx, hy, r, g, t);
 		}
