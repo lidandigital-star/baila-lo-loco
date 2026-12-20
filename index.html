@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Baila Lo Loco · סטודיו לריקוד בתל אביב (אתר קונספט)</title>
+<meta name="description" content="סטודיו לריקוד: סלסה, היפהופ, בלט ואקרו לכל הגילאים. אתר קונספט של LiDan Digital.">
+<meta name="theme-color" content="#FF2E88">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FF2E88'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Black' font-size='34' fill='%230B0A0F'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/rubik-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="p-index" id="top">
+<a class="sr" href="#main">דילוג לתוכן</a>
+<div class="concept" role="note">אתר קונספט בעיצוב ובפיתוח <a href="https://lidandigital.com/" target="_blank" rel="noopener">LiDan Digital</a>. האתר מציג מותג דמיוני להמחשה בלבד ואינו אוסף פרטים או מבצע חיובים.</div>
+<header class="hdr">
+	<div class="wrap hdr-in">
+		<a class="logo" href="#top" aria-label="Baila Lo Loco, לראש העמוד"><i aria-hidden="true">B</i><b>BAILA <span>LO</span> LOCO</b></a>
+		<nav class="nav" aria-label="ניווט ראשי"><a href="#styles">סגנונות</a><a href="#week">מערכת שעות</a><a href="#crew">הצוות</a><a href="#prices">מחירים</a><a class="btn pink" href="#join">להרשמה <span class="ar" aria-hidden="true">←</span></a></nav>
+		<button class="burger" type="button" aria-label="תפריט" aria-expanded="false"><span></span><span></span></button>
+	</div>
+</header>
+<main id="main">
+<section class="stage" id="stage" aria-label="פתיחה">
+	<div class="stage-pin">
+		<canvas class="dance" id="dance" aria-hidden="true"></canvas>
+		<div class="vst" id="vst" aria-hidden="true"><video class="dv" data-style="ballet" data-src="video/ballet.mp4" poster="video/ballet.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="hiphop" data-src="video/hiphop.mp4" poster="video/hiphop.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="acro" data-src="video/acro.mp4" poster="video/acro.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="salsa" data-src="video/salsa.mp4" poster="video/salsa.jpg" muted playsinline loop preload="none" disablepictureinpicture></video></div>
+		<div class="cover" id="cover">
+			<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+			<div class="rows" aria-hidden="true">
+				<div class="row" data-dir="1"><span>BAILA LO LOCO</span><span>BAILA LO LOCO</span><span>BAILA LO LOCO</span></div>
+				<div class="row fill" data-dir="-1"><span>SALSA · HIP HOP · BALLET · ACRO</span><span>SALSA · HIP HOP · BALLET · ACRO</span></div>
+				<div class="row" data-dir="1"><span>DANCE LIKE CRAZY</span><span>DANCE LIKE CRAZY</span><span>DANCE LIKE CRAZY</span></div>
+			</div>
+			<div class="grain" aria-hidden="true"></div>
+			<div class="cover-copy">
+				<h1>החיים יפים יותר בתנועה. <br>תנו לקצב להשתלט.</h1>
+				<p>סטודיו לריקוד בתל אביב, לכל הגילאים. סלסה, היפהופ, בלט ואקרו. ארבעה סגנונות, אינסוף דרכים להביע את עצמכם.</p>
+			</div>
+		</div>
+		<canvas class="pop" id="pop" aria-hidden="true"></canvas>
+		<div class="ring" id="ring" aria-hidden="true"><svg id="ringsvg" width="10" height="10"><defs><path id="rp"/></defs><circle class="edge" id="redge"/><text><textPath href="#rp" id="rtp">BAILA · LO · LOCO · SCROLL · BAILA · LO · LOCO · SCROLL ·</textPath></text></svg></div>
+		<div class="reveal-ui" id="rui">
+			<div class="chips" role="group" aria-label="בחירת סגנון ריקוד"><button class="chip" type="button" data-style="ballet" aria-pressed="true" style="--c:#FF8FC8"><i></i>בלט<span class="prog"></span></button><button class="chip" type="button" data-style="hiphop" aria-pressed="false" style="--c:#E8FF2E"><i></i>היפהופ<span class="prog"></span></button><button class="chip" type="button" data-style="acro" aria-pressed="false" style="--c:#00E0B8"><i></i>אקרו<span class="prog"></span></button><button class="chip" type="button" data-style="salsa" aria-pressed="false" style="--c:#FF2E4D"><i></i>סלסה<span class="prog"></span></button></div>
+			<div class="style-name" id="sname" aria-hidden="true">BALLET</div>
+			<div class="together"><h2>שנרקוד<em>?</em></h2>
+				<div class="acts"><a class="btn big" id="ctaReg" href="#join" data-pick-style="ballet">לשיעור ניסיון חינם <span class="ar" aria-hidden="true">←</span></a><a class="btn ghost" href="#week">למערכת שעות</a></div>
+			</div>
+		</div>
+	</div>
+</section>
+<div class="marq" aria-hidden="true"><div class="marq-in"><span>סלסה <b>✦</b></span><span>HIP HOP <b>✦</b></span><span>בלט <b>✦</b></span><span>ACRO <b>✦</b></span><span>BAILA LO LOCO <b>✦</b></span><span>לכל הגילאים <b>✦</b></span><span>סלסה <b>✦</b></span><span>HIP HOP <b>✦</b></span><span>בלט <b>✦</b></span><span>ACRO <b>✦</b></span><span>BAILA LO LOCO <b>✦</b></span><span>לכל הגילאים <b>✦</b></span></div></div>
+<section class="sec" id="styles">
+	<div class="wrap">
+		<div class="sec-head"><div><span class="kick">FOUR STYLES</span><h2 class="h2">ארבעה סגנונות.<br><em>אפס</em> שעמום.</h2></div><p class="lead">לכל סגנון יש קצב, אופי ואנרגיה משלו. בין אם זו הפעם הראשונה שלכם על הרחבה ובין אם אתם כבר רוקדים, בואו לגלות את הסגנון שגורם לכם לזוז. שיעור ניסיון עלינו.</p></div>
+		<div class="styles"><a class="st-card" href="#join" data-pick-style="salsa" style="--c:#FF2E4D;--c2:#FF2E88">
+	<video class="cv" data-src="video/c-salsa.mp4" poster="video/c-salsa.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">SALSA</span>
+	<h3>סלסה</h3><p>צעד הבסיס, תנועת אגן קובנית, סיבובים ועבודת ידיים. רוקדים לבד ובזוגות, ומגיעים לרחבה של מסיבה כבר אחרי כמה שבועות.</p><div class="meta">מתחילים · ממשיכים · נוער ומבוגרים</div><span class="go" aria-hidden="true">←</span></a><a class="st-card" href="#join" data-pick-style="hiphop" style="--c:#E8FF2E;--c2:#2B3BFF">
+	<video class="cv" data-src="video/c-hiphop.mp4" poster="video/c-hiphop.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">HIP HOP</span>
+	<h3>היפהופ</h3><p>באונס, גרוב, בודי־רול ופריסטייל. כל שיעור נגמר בכוריאוגרפיה קצרה על שיר חדש, ופעם בחודש יש סייפר פתוח.</p><div class="meta">מתחילים · ממשיכים · מתקדמים · ילדים, נוער ומבוגרים</div><span class="go" aria-hidden="true">←</span></a><a class="st-card" href="#join" data-pick-style="ballet" style="--c:#FF8FC8;--c2:#FFE600">
+	<video class="cv" data-src="video/c-ballet.mp4" poster="video/c-ballet.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">BALLET</span>
+	<h3>בלט</h3><p>עבודה במוט ובמרכז: פליה, רלווה, דוולופה ופירואט. בונים יציבה, גמישות וכוח, בקצב שמתאים לכל גיל.</p><div class="meta">מתחילים · ממשיכים · ילדים ומבוגרים</div><span class="go" aria-hidden="true">←</span></a><a class="st-card" href="#join" data-pick-style="acro" style="--c:#00E0B8;--c2:#FF6A13">
+	<video class="cv" data-src="video/c-acro.mp4" poster="video/c-acro.jpg" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video><span class="en">ACRO</span>
+	<h3>אקרו</h3><p>שילוב של ריקוד ואקרובטיקה: גמישות, כוח, גלגלונים, גשרים ועמידות ידיים, בהדרכה מקצועית ובהתאמה לרמת המתאמנים.</p><div class="meta">מתחילים · ממשיכים · ילדים ונוער</div><span class="go" aria-hidden="true">←</span></a></div>
+	</div>
+</section>
+<section class="sec" style="padding-top:0">
+	<div class="wrap">
+		<span class="kick">HOW IT WORKS</span><h2 class="h2">מהספה לרחבה<br>בשלושה צעדים.</h2>
+		<div class="how">
+			<div style="--c:var(--yellow)"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><h3>בוחרים חוג</h3><p>בוחרים סגנון, רמת לימוד ושעה שמתאימה לכם, ישירות ממערכת השעות.</p></div>
+			<div style="--c:var(--pink)"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/></svg></span><h3>נרשמים ומשלמים</h3><p>הרשמה ותשלום מאובטח כאן בעמוד, בביט, Apple Pay או כרטיס אשראי. דקה וחצי וסיימתם.</p></div>
+			<div style="--c:var(--mint)"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M8 9l4-2 3 3 3 1M12 7l-1 6 3 3v5M11 13l-4 4-3-1"/></svg></span><h3>באים לרקוד</h3><p>מגיעים עם בגדים נוחים ובקבוק מים. את כל השאר, כולל האומץ, אנחנו מביאים.</p></div>
+		</div>
+	</div>
+</section>
+<section class="sec" id="week" style="padding-top:0"><div class="wrap">
+	<div class="sec-head"><div><span class="kick">WEEKLY SCHEDULE</span><h2 class="h2">מערכת <em>שעות.</em></h2></div><p class="lead">לחצו על שיעור והוא כבר יחכה לכם בטופס ההרשמה. בשבת הסטודיו סגור.</p></div>
+	<div class="filters" role="group" aria-label="סינון לפי סגנון וגיל"><button class="fbtn" type="button" data-f="style" data-v="all" aria-pressed="true">הכול</button><button class="fbtn" type="button" data-f="style" data-v="salsa" aria-pressed="false">סלסה</button><button class="fbtn" type="button" data-f="style" data-v="hiphop" aria-pressed="false">היפהופ</button><button class="fbtn" type="button" data-f="style" data-v="ballet" aria-pressed="false">בלט</button><button class="fbtn" type="button" data-f="style" data-v="acro" aria-pressed="false">אקרו</button><span class="fsep" aria-hidden="true"></span><button class="fbtn" type="button" data-f="age" data-v="all" aria-pressed="true">כל הגילאים</button><button class="fbtn" type="button" data-f="age" data-v="ילדים" aria-pressed="false">ילדים</button><button class="fbtn" type="button" data-f="age" data-v="נוער" aria-pressed="false">נוער</button><button class="fbtn" type="button" data-f="age" data-v="מבוגרים" aria-pressed="false">מבוגרים</button></div>
+	<div class="week" id="weekGrid"></div>
+</div></section>
+<div class="marq alt" aria-hidden="true"><div class="marq-in"><span>שיעור ניסיון חינם <b>✦</b></span><span>בלי התחייבות <b>✦</b></span><span>כל הרמות <b>✦</b></span><span>BAILA! <b>✦</b></span><span>שיעור ניסיון חינם <b>✦</b></span><span>בלי התחייבות <b>✦</b></span><span>כל הרמות <b>✦</b></span><span>BAILA! <b>✦</b></span></div></div>
+<section class="sec" id="crew"><div class="wrap">
+	<div class="sec-head"><div><span class="kick">THE CREW</span><h2 class="h2">חיים את הקצב.<br>מלמדים <em>מהלב</em>.</h2></div><p class="lead">ארבעה מורים, ארבעה עולמות של ריקוד ותשוקה אחת משותפת: להעביר הלאה את האהבה לתנועה.</p></div>
+	<div class="team"><article class="tm" style="--c:#FF2E4D"><div class="pic"><canvas data-dancer="salsa" data-scale="1.15" data-trails="0" aria-hidden="true"></canvas><span>SALSA</span></div><h3>לוסיה ברק</h3><p class="role">סלסה · ניהול אמנותי</p><p>גדלה על רחבות הסלסה של קאלי, ומביאה לכל שיעור את הקצב ואת החיוך. מאמינה שכל אחד יכול להרגיש את ה־1.</p></article><article class="tm" style="--c:#E8FF2E"><div class="pic"><canvas data-dancer="hiphop" data-scale="1.15" data-trails="0" aria-hidden="true"></canvas><span>HIP HOP</span></div><h3>מור "דוקס" אלמוג</h3><p class="role">היפהופ</p><p>רקדנית באטלים ויוצרת כוריאוגרפיות. אצלה לומדים לגרוב קודם כל, ואז לשבור את הכללים.</p></article><article class="tm" style="--c:#FF8FC8"><div class="pic"><canvas data-dancer="ballet" data-scale="1.15" data-trails="0" aria-hidden="true"></canvas><span>BALLET</span></div><h3>נוגה שטרן</h3><p class="role">בלט קלאסי</p><p>רקדנית בלט קלאסי לשעבר, המשלבת בשיעוריה טכניקה מדויקת, יחס אישי ואווירה נעימה ומעודדת.</p></article><article class="tm" style="--c:#00E0B8"><div class="pic"><canvas data-dancer="acro" data-scale="1.15" data-trails="0" aria-hidden="true"></canvas><span>ACRO</span></div><h3>אלה פז</h3><p class="role">אקרו</p><p>מתעמלת ומאמנת אקרו מוסמכת. הבטיחות אצלה קודמת לכל, ובגלל זה הילדים מעזים לעוף.</p></article></div>
+</div></section>
+<section class="sec" id="prices" style="padding-top:0">
+	<div class="wrap">
+		<span class="kick">PRICES</span><h2 class="h2">מחירים <em>פשוטים.</em></h2>
+		<div class="plans" id="plans"></div>
+		<p class="note">המחירים לדוגמה בלבד, כחלק מאתר הקונספט.</p>
+	</div>
+</section>
+<section class="sec faq2" id="faq"><div class="wrap">
+	<div class="sec-head"><div><span class="kick">GOOD TO KNOW</span><h2 class="h2">לפני שעולים <em>לרחבה.</em></h2></div><p class="lead">מתלבטים איזה סגנון מתאים לכם? הנה כמה דברים שכדאי לדעת לפני הצעד הראשון.</p></div>
+	<div class="fgrid"><article class="fcat" style="--c:#FF2E4D" aria-labelledby="fq-salsa"><header><span class="fdot" aria-hidden="true"></span><h3 id="fq-salsa">סלסה</h3><span class="fen" lang="en">SALSA</span></header><details class="fq"><summary><span class="fqq">האם צריך להגיע עם בן או בת זוג לשיעורי סלסה?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>ממש לא. אפשר ללמוד סלסה גם בלי בן או בת זוג קבועים. בשיעורי סלסה לומדים את צעדי הבסיס, את הקצב ואת תנועות הגוף, ובהדרגה מתנסים גם בריקוד בזוגות.</p></div></details><details class="fq"><summary><span class="fqq">האם אפשר ללמוד סלסה גם בלי ניסיון קודם בריקוד?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>בהחלט. סלסה היא ריקוד שאפשר להתחיל ללמוד בכל גיל, גם אם מעולם לא רקדתם. מתחילים בצעדים פשוטים, לומדים להרגיש את המוזיקה ובהדרגה משלבים סיבובים, תנועות גוף ושילובי צעדים.</p></div></details></article><article class="fcat" style="--c:#E8FF2E" aria-labelledby="fq-hiphop"><header><span class="fdot" aria-hidden="true"></span><h3 id="fq-hiphop">היפהופ</h3><span class="fen" lang="en">HIP HOP</span></header><details class="fq"><summary><span class="fqq">מה לומדים בשיעורי היפהופ?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>שיעורי היפהופ משלבים עבודת רגליים, קואורדינציה, שליטה בתנועות הגוף וכוריאוגרפיה לצלילי מוזיקה קצבית. מעבר לטכניקה, היפהופ נותן מקום לביטוי אישי ולפיתוח סגנון ריקוד משלכם.</p></div></details><details class="fq"><summary><span class="fqq">האם צריך להיות בכושר כדי להתחיל לרקוד היפהופ?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>אין צורך להגיע בכושר מיוחד. הכושר, הסיבולת והקואורדינציה מתפתחים עם התרגול. חשוב להתחיל ברמה שמתאימה לכם ולהתקדם בהדרגה, בקצב שלכם.</p></div></details></article><article class="fcat" style="--c:#FF8FC8" aria-labelledby="fq-ballet"><header><span class="fdot" aria-hidden="true"></span><h3 id="fq-ballet">בלט</h3><span class="fen" lang="en">BALLET</span></header><details class="fq"><summary><span class="fqq">האם אפשר להתחיל ללמוד בלט בגיל מבוגר?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>בלט הוא ממש לא רק לילדים. אפשר להתחיל ללמוד גם בגיל מבוגר וליהנות מהיתרונות שלו, בהם שיפור היציבה, שיווי המשקל, הגמישות והשליטה בגוף. אין צורך בניסיון קודם כדי להתחיל ברמת מתחילים.</p></div></details><details class="fq"><summary><span class="fqq">האם צריך להיות גמישים כדי ללמוד בלט?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>גמישות היא יכולת שמתפתחת לאורך זמן ולא תנאי להתחלת הלימודים. שיעורי בלט משלבים עבודה הדרגתית על טווחי תנועה, חיזוק שרירים, יציבה וטכניקה, תוך הקפדה על עבודה נכונה עם הגוף.</p></div></details></article><article class="fcat" style="--c:#00E0B8" aria-labelledby="fq-acro"><header><span class="fdot" aria-hidden="true"></span><h3 id="fq-acro">אקרו</h3><span class="fen" lang="en">ACRO</span></header><details class="fq"><summary><span class="fqq">מה ההבדל בין אקרו להתעמלות קרקע?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>אקרו משלב בין עולם הריקוד לעולם האקרובטיקה. לצד אלמנטים של גמישות, כוח ושיווי משקל, הדגש הוא על שילוב התרגילים בתוך כוריאוגרפיה, עם מוזיקה, מעברים זורמים וביטוי אמנותי.</p></div></details><details class="fq"><summary><span class="fqq">האם אפשר ללמוד אקרו בלי רקע באקרובטיקה?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>כן. מתחילים בתרגילי יסוד המפתחים כוח, גמישות, יציבות ושליטה בגוף. רק לאחר רכישת הבסיס ובהתאם ליכולת האישית מתקדמים לאלמנטים מורכבים יותר, בהדרכה מקצועית ותוך הקפדה על בטיחות.</p></div></details></article><article class="fcat fgen" style="--c:#FFE600" aria-labelledby="fq-gen"><header><span class="fdot" aria-hidden="true"></span><h3 id="fq-gen">כללי</h3><span class="fen" lang="en">ALL STYLES</span></header><div class="fcols"><details class="fq"><summary><span class="fqq">אני בכלל לא יודע/ת לרקוד. זה בשבילי?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>בדיוק בשבילך. רוב התלמידים שלנו התחילו מאפס, ולכל סגנון יש קבוצת מתחילים. מתחילים משיעור ניסיון, ואחריו כבר תדעו.</p></div></details><details class="fq"><summary><span class="fqq">מה לובשים ומה מביאים?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>בגדים נוחים ובקבוק מים. לבלט נעלי בלט או גרביים, לאקרו רגליים יחפות, ולהיפהופ נעלי ספורט נקיות.</p></div></details><details class="fq"><summary><span class="fqq">מאיזה גיל אפשר להתחיל?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>בבלט, בהיפהופ ובאקרו יש קבוצות ילדים מגיל 5. קבוצות הנוער מגיל 12, והמבוגרים מגיל 18, בלי גבול עליון.</p></div></details><details class="fq"><summary><span class="fqq">אפשר לבטל או להקפיא מנוי?</span><span class="pm" aria-hidden="true"></span></summary><div class="fa"><p>כן. אפשר להקפיא מנוי עד חודש בשנה, ולבטל בהודעה של 30 יום מראש. שיעור ניסיון לא מחייב בכלום.</p></div></details></div></article></div>
+</div></section>
+<section class="sec join" id="join"><div class="wrap">
+	<div class="sec-head" style="margin-bottom:34px"><div><span class="kick">JOIN THE FLOOR</span><h2 class="h2">שנרקוד<em>?</em></h2></div><p class="lead">כמה צעדים פשוטים ואתם על הרחבה. זה אתר קונספט, אז שום פרט לא נשלח ושום תשלום לא נגבה.</p></div>
+	<ol class="steps" id="steps"><li data-s="1"><i>1</i>חוג</li><li data-s="2"><i>2</i>פרטים</li><li data-s="3"><i>3</i>מסלול</li><li data-s="4"><i>4</i>תשלום</li></ol>
+	<div class="reg">
+		<form class="panel" id="regForm" novalidate>
+			<div class="step" data-step="1">
+				<h2>איזה חוג?</h2><p class="sub">בחרו סגנון ואז שיעור מתוך מערכת שעות.</p>
+				<div class="pick-st" id="pickSt" role="group" aria-label="סגנון"></div>
+				<div class="opts" id="clsList" role="radiogroup" aria-label="שיעור"></div>
+				<p class="fld bad" id="e1" style="display:none"><span class="err">בחרו שיעור כדי להמשיך.</span></p>
+			</div>
+			<div class="step" data-step="2" hidden>
+				<h2>נעים להכיר</h2><p class="sub">הפרטים משמשים רק לאישור ההרשמה.</p>
+				<div class="fld"><label>ההרשמה היא עבור</label><div class="seg" id="forWho" role="group" aria-label="עבור מי ההרשמה"><button type="button" data-v="me" aria-pressed="true">עבורי</button><button type="button" data-v="kid" aria-pressed="false">עבור הילד/ה שלי</button></div></div>
+				<div class="two">
+					<div class="fld" data-k="name"><label for="fName">שם מלא</label><input id="fName" autocomplete="name" required><span class="err">כתבו שם מלא.</span></div>
+					<div class="fld" data-k="phone"><label for="fPhone">טלפון נייד</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr" required><span class="err">מספר נייד ישראלי, למשל 050-1234567.</span></div>
+				</div>
+				<div class="fld" data-k="email"><label for="fEmail">אימייל</label><input id="fEmail" type="email" autocomplete="email" dir="ltr" required><span class="err">כתובת אימייל לא תקינה.</span></div>
+				<div class="two" id="kidF" hidden>
+					<div class="fld" data-k="kid"><label for="fKid">שם הילד/ה</label><input id="fKid"><span class="err">כתבו את שם הילד/ה.</span></div>
+					<div class="fld" data-k="age"><label for="fAge">גיל</label><select id="fAge"><option value="">בחירה</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option></select><span class="err">בחרו גיל.</span></div>
+				</div>
+				<label class="chk" id="cHealth"><input type="checkbox" id="fHealth"> <span>אני מצהיר/ה שאין מניעה בריאותית להשתתפות בפעילות גופנית.</span></label>
+			</div>
+			<div class="step" data-step="3" hidden>
+				<h2>איזה מסלול?</h2><p class="sub">אפשר להתחיל משיעור ניסיון ולשדרג אחר כך.</p>
+				<div class="opts" id="planList" role="radiogroup" aria-label="מסלול"></div>
+			</div>
+			<div class="step" data-step="4" hidden>
+				<h2>תשלום</h2><p class="sub">בחרו אמצעי תשלום. באתר אמיתי, החלון הבא הוא של ספק סליקה מאובטח.</p>
+				<label class="chk" id="cTerms"><input type="checkbox" id="fTerms"> <span>קראתי ואני מסכים/ה לתקנון הסטודיו ולמדיניות הביטולים.</span></label>
+				<div class="pay" id="payBtns">
+					<button type="button" class="bit" data-m="Bit">bit</button>
+					<button type="button" class="apple" data-m="Apple Pay"> Pay</button>
+					<button type="button" data-m="Google Pay">G Pay</button>
+					<button type="button" data-m="כרטיס אשראי"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg>כרטיס אשראי</button>
+				</div>
+				<button type="button" class="btn big" id="freeOk" hidden>אישור הרשמה <span class="ar" aria-hidden="true">←</span></button>
+				<p class="secure"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>תשלום מאובטח. פרטי האשראי לא נשמרים בסטודיו.</p>
+			</div>
+			<div class="step" data-step="5" hidden>
+				<div class="done"><div class="tick" aria-hidden="true">✓</div><h2>נתראה על הרחבה!</h2><p class="sub" id="doneTxt"></p><code id="orderNo"></code><p class="sub" style="margin-top:18px">זו הייתה הדגמה: שום פרט לא נשלח ושום תשלום לא נגבה. באתר אמיתי יישלחו עכשיו אישור בוואטסאפ ובמייל, וקובץ ליומן.</p><a class="btn" href="#top" style="margin-top:8px">חזרה לראש העמוד</a></div>
+			</div>
+			<div class="nav-b" id="navB"><button type="button" class="back" id="bBack" hidden>חזרה</button><button type="button" class="btn" id="bNext">המשך <span class="ar" aria-hidden="true">←</span></button></div>
+		</form>
+		<aside class="sum" aria-live="polite">
+			<h3>ההרשמה שלך</h3>
+			<canvas id="sumDancer" aria-hidden="true"></canvas>
+			<dl><dt>סגנון</dt><dd id="sStyle">לא נבחר</dd><dt>שיעור</dt><dd id="sCls">לא נבחר</dd><dt>מורה</dt><dd id="sWho">&nbsp;</dd><dt>מסלול</dt><dd id="sPlan">שיעור ניסיון</dd></dl>
+			<div class="tot"><span>לתשלום</span><b id="sTot">חינם</b></div>
+		</aside>
+	</div>
+
+</div></section>
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="pmT"><div class="modal-box"><h3 id="pmT">רגע, זה דמו</h3><p id="pmP">כאן נפתח בדרך כלל חלון התשלום של ספק הסליקה. זה אתר קונספט, ולכן לא יתבצע חיוב ולא יישמר שום פרט.</p><div class="row2"><button class="btn" type="button" id="pmOk">להמשיך בהדגמה <span class="ar" aria-hidden="true">←</span></button><button class="btn ghost" type="button" id="pmNo" style="color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--ink)">ביטול</button></div></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+</main>
+<footer class="ftr">
+	<div class="wrap">
+		<div class="ftr-g">
+			<div>
+				<a class="logo" href="#top" aria-label="Baila Lo Loco, לראש העמוד"><i aria-hidden="true">B</i><b>BAILA <span>LO</span> LOCO</b></a>
+				<p style="margin:16px 0 0;max-width:320px;color:rgba(255,246,234,.75)">סטודיו לריקוד לכל הגילאים: סלסה, היפהופ, בלט ואקרו. באים כמו שאתם, יוצאים רוקדים.</p>
+			</div>
+			<div><h4>STUDIO</h4><ul><li>רחוב הקצב 7, תל אביב</li><li>(כתובת בדויה)</li><li>ראשון עד חמישי 09:00 עד 22:00</li><li>שישי 09:00 עד 13:00</li></ul></div>
+			<div><h4>CLASSES</h4><ul><li><a href="#styles">סגנונות</a></li><li><a href="#week">מערכת שעות</a></li><li><a href="#prices">מחירים</a></li><li><a href="#faq">שאלות נפוצות</a></li></ul></div>
+			<div><h4>JOIN</h4><ul><li><a href="#join">הרשמה ותשלום</a></li><li><a href="#crew">הצוות</a></li></ul></div>
+		</div>
+		<div class="legal"><span>© <span id="yr">2026</span> Baila Lo Loco · מותג בדוי לצורכי הדגמה. המחירים והשעות לדוגמה.</span><span>עיצוב ובנייה: <a href="https://lidandigital.com/" target="_blank" rel="noopener">LiDan Digital</a></span></div>
+	</div>
+</footer>
+<script src="js/data.js" defer></script>
+<script src="js/dancer.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/home.js" defer></script>
+<script src="js/classes.js" defer></script>
+<script src="js/register.js" defer></script>
+<script src="js/fx.js" defer></script>
+</body>
+</html>
