@@ -16,7 +16,7 @@
 	var vst = document.getElementById('vst'), vids = vst ? [].slice.call(vst.querySelectorAll('video')) : [], useVideo = vids.length > 0;
 	if (useVideo) stage.classList.add('has-video');
 	function vidFor(k) { for (var i = 0; i < vids.length; i++) if (vids[i].dataset.style === k) return vids[i]; return null; }
-	function loadVid(v, eager) { if (v && !v.src) { v.preload = eager ? 'auto' : 'metadata'; v.src = v.dataset.src; } }
+	function loadVid(v, eager) { if (v && !v.src) { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; v.preload = eager ? 'auto' : 'metadata'; v.src = v.dataset.src; } }
 	function showVid(k) {
 		vids.forEach(function (v) {
 			var on = v.dataset.style === k; v.classList.toggle('on', on);
@@ -34,16 +34,17 @@
 	var W = innerWidth, H = innerHeight, mx = W / 2, my = H * 0.45, hx = mx, hy = my, r0 = 100;
 	/* פריסת העיגולים: מחשבים גודל ומרכז כך שהעיגולים והתוויות לא יגעו בכותרת ובתפריט, בכל גודל מסך */
 	var HY = innerHeight * 0.4;
+	var UY = touch ? -0.52 : -0.36, UX = touch ? 0.86 : 0.94;
 	function ext(r) {
-		var rs = r * (touch ? 0.45 : 0.56), c = touch ? 14 : 34, Du = r + rs + c, Dd = Du + (touch ? 4 : 6), th = touch ? 24 : 30, par = touch ? 8 : 26;
-		return { up: Math.max(0.52 * Du + rs * 1.35, r * 1.4) + par, down: Dd + rs + 8 + th + par, half: (touch ? 1 : 1.12) * 0.86 * Du + rs + (touch ? 6 : 30) };
+		var rs = r * (touch ? 0.45 : 0.56), c = touch ? 14 : 34, Du = r + rs + c, Dd = Du + (touch ? 4 : 6), th = touch ? 24 : 30, par = touch ? 8 : 16;
+		return { up: Math.max(-UY * Du + rs * 1.35, r * 1.4) + par, down: Dd + rs + 8 + th + par, half: (touch ? 1 : 1.12) * UX * Du + rs + (touch ? 6 : 30) };
 	}
 	function fitR() {
 		var H0 = innerHeight, W0 = innerWidth, cp = document.querySelector('.cover-copy h1'), hd = document.querySelector('.hdr');
 		var T = (hd ? hd.getBoundingClientRect().bottom : 100) + 6, Bt = H0 * 0.62;
 		if (cp) { var c = cp.parentElement, tf = c.style.transform; c.style.transform = 'none'; Bt = cp.getBoundingClientRect().top - (touch ? 10 : 16); c.style.transform = tf; }
 		var oy = pop ? pop.getBoundingClientRect().top : 0; T -= oy; Bt -= oy; H0 -= Math.max(0, oy);
-		var r = touch ? Math.min(94, H0 * 0.125) : Math.min(124, H0 * 0.138), e = ext(r);
+		var r = touch ? Math.min(94, H0 * 0.125) : Math.min(156, H0 * 0.175), e = ext(r);
 		while (r > 34 && (e.up + e.down > Bt - T || e.half > W0 / 2)) { r -= 2; e = ext(r); }
 		r0 = r; HY = T + e.up + Math.max(0, (Bt - T) - (e.up + e.down)) * 0.5;
 	}
@@ -65,11 +66,12 @@
 	/* טקסט טבעת סביב החור */
 	var lastR = -1;
 	function ringAt(x, y, r, a) {
+		if (a < 0.01) { if (ring.style.display !== 'none') ring.style.display = 'none'; return; } else if (ring.style.display === 'none') ring.style.display = '';
 		ring.style.transform = 'translate(' + x + 'px,' + y + 'px)'; ring.style.opacity = a;
 		if (Math.abs(r - lastR) < 0.5) return; lastR = r;
-		var R = r + 16, s = (R + 20) * 2;
-		rsvg.setAttribute('width', s); rsvg.setAttribute('height', s); rsvg.style.left = -s / 2 + 'px'; rsvg.style.top = -s / 2 + 'px';
-		rsvg.setAttribute('viewBox', (-s / 2) + ' ' + (-s / 2) + ' ' + s + ' ' + s);
+		var R = r + 16, s = 1600;
+		/* גודל קבוע ל־SVG, כדי שהשינוי ברדיוס לא ייחשב כתזוזת פריסה (CLS) */
+		if (!rsvg.dataset.fixed) { rsvg.dataset.fixed = 1; rsvg.setAttribute('width', s); rsvg.setAttribute('height', s); rsvg.style.left = -s / 2 + 'px'; rsvg.style.top = -s / 2 + 'px'; rsvg.setAttribute('viewBox', (-s / 2) + ' ' + (-s / 2) + ' ' + s + ' ' + s); }
 		redge.setAttribute('r', r); redge.setAttribute('cx', 0); redge.setAttribute('cy', 0);
 		rp.setAttribute('d', 'M ' + (-R) + ' 0 a ' + R + ' ' + R + ' 0 1 1 ' + (2 * R) + ' 0 a ' + R + ' ' + R + ' 0 1 1 ' + (-2 * R) + ' 0');
 	}
@@ -77,18 +79,16 @@
 	/* עיגולים: הבלט במרכז, ושלושה עיגולים קטנים לשאר הסגנונות. רקדנית עם מסכה "פורצת" מהעיגול */
 	var pop = document.getElementById('pop'), pc = pop && pop.getContext('2d');
 	/* fy = איפה מרכז הגוף בפריים, k = גובה הפריים ביחס לרדיוס */
-	var POP = { ballet: { src: 'ballet-pop.mp4', fy: 0.56, k: 2.75 }, acro: { src: 'acro-pop.mp4', fy: 0.66, k: 2.6 }, hiphop: { src: 'hiphop-pop.mp4', fy: 0.52, k: 2.45 }, salsa: { src: 'salsa-pop.mp4', fy: 0.53, k: 3.1, km: 2.45, fym: 0.54 } };
+	var POP = { ballet: { src: 'ballet-pop.mp4', fy: 0.56, k: 2.75 }, acro: { src: 'acro-pop.mp4', fy: 0.66, k: 2.6 }, hiphop: { src: 'hiphop-pop.mp4', fy: 0.52, k: 2.45 }, salsa: { src: 'salsa-pop.mp4', fy: 0.5, k: 2.6, km: 2.3, fym: 0.52 } };
 	var PLAIN = { salsa: { fy: 0.55, k: 2.3 } };
 	/* סידור סימטרי סביב הבלט: היפהופ ואקרו מעליו בצדדים, סלסה מתחתיו */
-	var SAT = [ { k: 'hiphop', o: [-0.86, -0.52] }, { k: 'acro', o: [0.86, -0.52] }, { k: 'salsa', o: [0, 1] } ];
+	var SAT = [ { k: 'hiphop', o: [-UX, UY] }, { k: 'acro', o: [UX, UY] }, { k: 'salsa', o: [0, 1] } ];
 	var popEls = {};
 	function popFor(k) {
 		if (!POP[k]) return null;
 		if (!popEls[k]) { var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = POP[k].src; popEls[k] = v; }
 		return popEls[k];
 	}
-	var oc = document.createElement('canvas'), ox = oc.getContext('2d', { willReadFrequently: true });
-	var mc = document.createElement('canvas'), mx2 = mc.getContext('2d', { willReadFrequently: true });
 	var popOn = !!(pop && useVideo && !reduce);
 	if (popOn) popFor('ballet');
 	function sizePop() { if (!pop) return; var d = Math.min(2, devicePixelRatio || 1); pop.width = innerWidth * d; pop.height = innerHeight * d; pc.setTransform(d, 0, 0, d, 0, 0); }
@@ -109,12 +109,19 @@
 		pc.restore();
 		if (edge) { pc.lineWidth = 3; pc.strokeStyle = '#0B0A0F'; pc.stroke(); }
 		if (S.pack && r < Math.max(W, H)) {
-			var sw = Math.min(360, Math.max(8, Math.round(Dw))), sh = Math.round(sw * vh / vw);
-			if (oc.width !== sw || oc.height !== sh) { oc.width = mc.width = sw; oc.height = mc.height = sh; }
-			ox.drawImage(v, 0, 0, vw, vh, 0, 0, sw, sh); mx2.drawImage(v, 0, vh, vw, vh, 0, 0, sw, sh);
-			var a = ox.getImageData(0, 0, sw, sh), m = mx2.getImageData(0, 0, sw, sh).data, ad = a.data;
-			for (var i = 3; i < ad.length; i += 4) { var mv = m[i - 3]; ad[i] = mv < 40 ? 0 : mv; }
-			ox.putImageData(a, 0, 0);
+			/* גזירת הרקדנית: מחשבים רק כשהפריים בווידאו התחלף, ובקנבס נפרד לכל עיגול */
+			var cap = lite ? (r >= r0 * 0.9 ? 200 : 140) : (r >= r0 * 0.9 ? 320 : 220);
+			var sw = Math.min(cap, Math.max(8, Math.round(Dw))), sh = Math.round(sw * vh / vw);
+			if (!S.oc) { S.oc = document.createElement('canvas'); S.ox = S.oc.getContext('2d', { willReadFrequently: true }); S.mc = document.createElement('canvas'); S.mx = S.mc.getContext('2d', { willReadFrequently: true }); S.lt = -1; }
+			var oc = S.oc, ox = S.ox;
+			if (oc.width !== sw || oc.height !== sh) { oc.width = S.mc.width = sw; oc.height = S.mc.height = sh; S.lt = -1; }
+			if (v.currentTime !== S.lt && (!lite || Math.abs(v.currentTime - S.lt) > 0.07)) {
+				S.lt = v.currentTime;
+				ox.drawImage(v, 0, 0, vw, vh, 0, 0, sw, sh); S.mx.drawImage(v, 0, vh, vw, vh, 0, 0, sw, sh);
+				var a = ox.getImageData(0, 0, sw, sh), m = S.mx.getImageData(0, 0, sw, sh).data, ad = a.data;
+				for (var i = 3; i < ad.length; i += 4) { var mv = m[i - 3]; ad[i] = mv < 40 ? 0 : mv; }
+				ox.putImageData(a, 0, 0);
+			}
 			if (shadow > 0) { pc.shadowColor = 'rgba(11,10,15,' + shadow.toFixed(3) + ')'; pc.shadowBlur = 20; pc.shadowOffsetY = 8; }
 			pc.drawImage(oc, 0, 0, sw, sh, x, y, Dw, Dh);
 		}
@@ -170,9 +177,13 @@
 	});
 
 	var t0 = performance.now(), visible = true, lastP = -1;
+	/* מצב קל למחשבים חלשים: אם הפריימים איטיים, עוצרים את תנועות הרקע ומקטינים את עיבוד הגזירה */
+	var lite = false, lastNow = 0, ema = 16, nFr = 0;
 	function tick(now) {
 		requestAnimationFrame(tick);
-		if (!visible) return;
+		if (!visible) { lastNow = 0; return; }
+		if (lastNow && !lite) { var dt = Math.min(200, now - lastNow); ema = ema * 0.94 + dt * 0.06; if (++nFr > 90 && ema > 28) { lite = true; document.documentElement.classList.add('lite'); } }
+		lastNow = now;
 		var p = prog(), t = (now - t0) / 1000;
 		var g = eio(clamp((p - 0.06) / 0.5, 0, 1));                      // התקדמות פתיחת החור
 		var Rmax = Math.hypot(W, H) * 0.62;
@@ -199,7 +210,7 @@
 			drawAll(hx, hy, r, g, t);
 		}
 		copy.style.transform = 'translateY(' + (g * 80) + 'px) scale(' + (1 - g * 0.15) + ')'; copy.style.opacity = 1 - g * 1.6;
-		if (!reduce) for (var i = 0; i < rows.length; i++) {
+		if (!reduce && (!lite || nFr % 3 === 0)) for (var i = 0; i < rows.length; i++) {
 			var dir = +rows[i].dataset.dir; rows[i].style.transform = 'translateX(' + (dir * ((t * 40) % 600) - 300 + dir * p * 900) + 'px)';
 		}
 		if (p !== lastP) {
@@ -236,6 +247,6 @@
 
 	/* מחירים */
 	document.getElementById('plans').innerHTML = B.plans.map(function (p) {
-		return '<div class="plan' + (p.hot ? ' hot' : '') + '">' + (p.hot ? '<span class="badge">הכי פופולרי</span>' : '') + '<h3>' + p.name + '</h3><div class="pr">' + (p.price ? '₪' + p.price : 'חינם') + ' <small>' + p.unit + '</small></div><p>' + p.note + '</p><a class="btn' + (p.hot ? ' pink' : '') + '" href="register.html?plan=' + p.id + '">לבחירה <span class="ar" aria-hidden="true">←</span></a></div>';
+		return '<div class="plan' + (p.hot ? ' hot' : '') + '">' + (p.hot ? '<span class="badge">הכי פופולרי</span>' : '') + '<h3>' + p.name + '</h3><div class="pr">' + (p.price ? '₪' + p.price : 'חינם') + ' <small>' + p.unit + '</small></div><p>' + p.note + '</p><a class="btn' + (p.hot ? ' pink' : '') + '" href="#join" data-pick-plan="' + p.id + '">לבחירה <span class="ar" aria-hidden="true">←</span></a></div>';
 	}).join('');
 })();

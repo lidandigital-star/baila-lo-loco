@@ -12,14 +12,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FF2E88'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Black' font-size='34' fill='%230B0A0F'%3EB%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="karantina-hebrew-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="rubik-hebrew-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="karantina-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="rubik-hebrew-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<noscript><style>.cover-copy{visibility:visible!important}</style></noscript>
 </head>
 <body class="p-index" id="top">
 <a class="sr" href="#main">דילוג לתוכן</a>
 <div class="concept" role="note">אתר קונספט בעיצוב ובפיתוח <a href="https://lidandigital.com/" target="_blank" rel="noopener">LiDan Digital</a>. האתר מציג מותג דמיוני להמחשה בלבד ואינו אוסף פרטים או מבצע חיובים.</div>
 <header class="hdr">
 	<div class="wrap hdr-in">
-		<a class="logo" href="#top" aria-label="Baila Lo Loco, לראש העמוד"><i aria-hidden="true">B</i><b>BAILA <span>LO</span> LOCO</b></a>
+		<a class="logo" href="#top"><i aria-hidden="true">B</i><b>BAILA <span>LO</span> LOCO</b><span class="sr">, לראש העמוד</span></a>
 		<nav class="nav" aria-label="ניווט ראשי"><a href="#styles">סגנונות</a><a href="#week">מערכת שעות</a><a href="#crew">הצוות</a><a href="#prices">מחירים</a><a class="btn pink" href="#join">להרשמה <span class="ar" aria-hidden="true">←</span></a></nav>
 		<button class="burger" type="button" aria-label="תפריט" aria-expanded="false"><span></span><span></span></button>
 	</div>
@@ -28,7 +31,7 @@
 <section class="stage" id="stage" aria-label="פתיחה">
 	<div class="stage-pin">
 		<canvas class="dance" id="dance" aria-hidden="true"></canvas>
-		<div class="vst" id="vst" aria-hidden="true"><video class="dv" data-style="ballet" data-src="ballet.mp4" poster="ballet.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="hiphop" data-src="hiphop.mp4" poster="hiphop.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="acro" data-src="acro.mp4" poster="acro.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="salsa" data-src="salsa.mp4" poster="salsa.jpg" muted playsinline loop preload="none" disablepictureinpicture></video></div>
+		<div class="vst" id="vst" aria-hidden="true"><video class="dv" data-style="ballet" data-src="ballet.mp4" poster="ballet.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="hiphop" data-src="hiphop.mp4" data-poster="hiphop.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="acro" data-src="acro.mp4" data-poster="acro.jpg" muted playsinline loop preload="none" disablepictureinpicture></video><video class="dv" data-style="salsa" data-src="salsa.mp4" data-poster="salsa.jpg" muted playsinline loop preload="none" disablepictureinpicture></video></div>
 		<div class="cover" id="cover">
 			<div class="blobs" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
 			<div class="rows" aria-hidden="true">
@@ -43,7 +46,7 @@
 			</div>
 		</div>
 		<canvas class="pop" id="pop" aria-hidden="true"></canvas>
-		<div class="ring" id="ring" aria-hidden="true"><svg id="ringsvg" width="10" height="10"><defs><path id="rp"/></defs><circle class="edge" id="redge"/><text><textPath href="#rp" id="rtp">BAILA · LO · LOCO · SCROLL · BAILA · LO · LOCO · SCROLL ·</textPath></text></svg></div>
+		<div class="ring" id="ring" aria-hidden="true"><svg id="ringsvg" width="1600" height="1600" viewBox="-800 -800 1600 1600" style="left:-800px;top:-800px"><defs><path id="rp"/></defs><circle class="edge" id="redge"/><text><textPath href="#rp" id="rtp">BAILA · LO · LOCO · SCROLL · BAILA · LO · LOCO · SCROLL ·</textPath></text></svg></div>
 		<div class="reveal-ui" id="rui">
 			<div class="chips" role="group" aria-label="בחירת סגנון ריקוד"><button class="chip" type="button" data-style="ballet" aria-pressed="true" style="--c:#FF8FC8"><i></i>בלט<span class="prog"></span></button><button class="chip" type="button" data-style="hiphop" aria-pressed="false" style="--c:#E8FF2E"><i></i>היפהופ<span class="prog"></span></button><button class="chip" type="button" data-style="acro" aria-pressed="false" style="--c:#00E0B8"><i></i>אקרו<span class="prog"></span></button><button class="chip" type="button" data-style="salsa" aria-pressed="false" style="--c:#FF2E4D"><i></i>סלסה<span class="prog"></span></button></div>
 			<div class="style-name" id="sname" aria-hidden="true">BALLET</div>
@@ -161,7 +164,7 @@
 	<div class="wrap">
 		<div class="ftr-g">
 			<div>
-				<a class="logo" href="#top" aria-label="Baila Lo Loco, לראש העמוד"><i aria-hidden="true">B</i><b>BAILA <span>LO</span> LOCO</b></a>
+				<a class="logo" href="#top"><i aria-hidden="true">B</i><b>BAILA <span>LO</span> LOCO</b><span class="sr">, לראש העמוד</span></a>
 				<p style="margin:16px 0 0;max-width:320px;color:rgba(255,246,234,.75)">סטודיו לריקוד לכל הגילאים: סלסה, היפהופ, בלט ואקרו. באים כמו שאתם, יוצאים רוקדים.</p>
 			</div>
 			<div><h4>STUDIO</h4><ul><li>רחוב הקצב 7, תל אביב</li><li>(כתובת בדויה)</li><li>ראשון עד חמישי 09:00 עד 22:00</li><li>שישי 09:00 עד 13:00</li></ul></div>

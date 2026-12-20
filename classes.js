@@ -7,7 +7,7 @@
 		var items = B.schedule.filter(function (x) { return x.d === d; }).sort(function (a, b) { return a.t < b.t ? -1 : 1; });
 		return '<div class="day' + (d === today ? ' now' : '') + '"><h3>' + name + (d === today ? ' · היום' : '') + '</h3>' + items.map(function (x) {
 			var s = B.styles[x.style];
-			return '<a class="cls" data-style="' + x.style + '" data-age="' + x.age + '" style="--c:' + s.color + '" href="#join" data-pick-class="' + x.id + '" aria-label="' + s.he + ', ' + x.level + ', ' + x.age + ', יום ' + name + ' ב־' + x.t + '. להרשמה"><b>' + x.t + '</b><span>' + s.he + '</span><small>' + x.level + ' · ' + x.age + '</small><small>' + x.who + '</small></a>';
+			return '<a class="cls" data-style="' + x.style + '" data-age="' + x.age + '" style="--c:' + s.color + '" href="#join" data-pick-class="' + x.id + '" aria-label="' + x.t + ' ' + s.he + ' ' + x.level + ' · ' + x.age + ' ' + x.who + ', יום ' + name + '. להרשמה"><b>' + x.t + '</b><span>' + s.he + '</span><small>' + x.level + ' · ' + x.age + '</small><small>' + x.who + '</small></a>';
 		}).join('') + '<p class="empty" hidden>אין שיעורים בסינון הזה</p></div>';
 	}).join('');
 	function apply() {

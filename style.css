@@ -75,8 +75,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 	-webkit-mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 98%, #000 100%);
 	mask: radial-gradient(circle var(--hr) at var(--hx) var(--hy), transparent 98%, #000 100%);
 	background: #FF2E88; overflow: hidden; }
-.cover .blobs { position: absolute; inset: -20%; filter: blur(60px) saturate(1.2); }
-.cover .blob { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; mix-blend-mode: normal; will-change: transform; }
+.cover .blobs { position: absolute; inset: -20%; filter: saturate(1.15); }
+.cover .blob { position: absolute; width: 62vmax; height: 62vmax; margin: -8vmax; border-radius: 50%; will-change: transform; }
 .cover .b1 { background: #FFE600; left: 0; top: 0; animation: drift1 14s ease-in-out infinite alternate; }
 .cover .b2 { background: #FF6A13; right: 0; top: 20%; animation: drift2 17s ease-in-out infinite alternate; }
 .cover .b3 { background: #2B3BFF; left: 20%; bottom: -10%; animation: drift3 19s ease-in-out infinite alternate; }
@@ -419,4 +419,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 	.nav a:not(.btn):hover { background: rgba(255, 246, 234, .14); }
 }
 /* מסכי מחשב נמוכים: הכותרת בשורה אחת, כדי להשאיר מקום לעיגולים */
-@media (min-width: 1100px) and (max-height: 820px) { .cover-copy h1 br { display: none; } }
+@media (min-width: 1100px) and (max-height: 820px), (min-width: 1300px) and (max-height: 1100px) { .cover-copy h1 br { display: none; } }
+
+/* כתמי צבע בלי filter: blur (חוסך עבודה כבדה למעבד הגרפי במחשב) */
+.cover .b1 { background: radial-gradient(closest-side, #FFE600 0%, #FFE600 35%, rgba(255,230,0,0) 100%); }
+.cover .b2 { background: radial-gradient(closest-side, #FF6A13 0%, #FF6A13 35%, rgba(255,106,19,0) 100%); }
+.cover .b3 { background: radial-gradient(closest-side, #2B3BFF 0%, #2B3BFF 35%, rgba(43,59,255,0) 100%); }
+.cover .b4 { background: radial-gradient(closest-side, #00E0B8 0%, #00E0B8 30%, rgba(0,224,184,0) 100%); width: 42vmax; height: 42vmax; }
+
+/* מצב קל (נקבע אוטומטית במחשבים איטיים) */
+.lite .cover .blob { animation-play-state: paused !important; }
+
+html:not(.fonts-ok) .cover-copy { visibility: hidden; }
+.cls small { opacity: 1 !important; }
+/* שכבות הרקע בפתיחה מוצגות רק כשהגופנים מוכנים, כדי שלא ייספרו כתזוזת פריסה */
+html:not(.fonts-ok) .cover .blobs, html:not(.fonts-ok) .cover .rows { visibility: hidden; }

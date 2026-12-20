@@ -44,3 +44,9 @@
 		}, { rootMargin: '120px' }).observe(v);
 	});
 })();
+
+/* הכותרת בפתיחה מוצגת רק כשהגופן נטען, כדי שלא תקפוץ (CLS) */
+(function () {
+	var de = document.documentElement, ok = function () { de.classList.add('fonts-ok'); };
+	if (document.fonts && document.fonts.load) { Promise.all([document.fonts.load('700 40px Karantina', 'אב'), document.fonts.load('400 16px Rubik', 'אב')]).then(ok, ok); setTimeout(ok, 1200); } else ok();
+})();
