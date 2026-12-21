@@ -86,10 +86,19 @@
 	var popEls = {};
 	function popFor(k) {
 		if (!POP[k]) return null;
-		if (!popEls[k]) { var v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = POP[k].src; popEls[k] = v; }
+		if (!popEls[k]) {
+			var v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true; v.setAttribute('autoplay', ''); v.preload = 'auto'; v.src = POP[k].src;
+			/* באייפון סרטון שלא נמצא בדף לא תמיד מתנגן לבד, אז מכניסים אותו לדף בגודל זעיר */
+			v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1';
+			document.body.appendChild(v); popEls[k] = v;
+		}
 		return popEls[k];
 	}
 	var popOn = !!(pop && useVideo && !reduce);
+	/* במצב חיסכון בסוללה באייפון הסרטונים לא מתנגנים לבד. בנגיעה הראשונה בדף מפעילים אותם */
+	function kick() { Object.keys(popEls).forEach(function (k) { var v = popEls[k]; if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } }); }
+	['touchstart', 'pointerdown', 'keydown'].forEach(function (ev) { addEventListener(ev, kick, { passive: true, once: true }); });
+	document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
 	if (popOn) popFor('ballet');
 	function sizePop() { if (!pop) return; var d = Math.min(2, devicePixelRatio || 1); pop.width = innerWidth * d; pop.height = innerHeight * d; pc.setTransform(d, 0, 0, d, 0, 0); }
 	sizePop(); addEventListener('resize', sizePop);
